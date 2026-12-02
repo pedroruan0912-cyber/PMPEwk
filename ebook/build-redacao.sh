@@ -7,8 +7,8 @@ cd "$(dirname "$0")"
 
 SRC=redacao-src
 OUT=redacao-pmpe-aocp.html
-PARTS=(01-open.html c03-05.html c06-07.html c08-12.html 90-tools.html)
-SCRIPTS=(modelos.js repertorios.js temas.js quiz.js 99-app.js)
+PARTS=(01-open.html c03-05.html c06-07.html c08-12.html 90-tools.html c14-postits.html)
+SCRIPTS=(modelos.js repertorios.js temas.js quiz.js postits.js 99-app.js)
 
 body() {
   for p in "${PARTS[@]}"; do cat "$SRC/$p"; done
