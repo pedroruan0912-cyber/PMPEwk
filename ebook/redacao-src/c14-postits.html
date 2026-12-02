@@ -1,0 +1,30 @@
+
+<!-- ======================= 14. POST-ITS ======================= -->
+<section class="view" id="postits" data-title="Post-its de revisão" hidden>
+  <div class="chap-head">
+    <span class="eyebrow">Capítulo 14</span>
+    <h2>Post-its de revisão</h2>
+    <p>O e-book inteiro em notas curtas, para revisar em poucos minutos por dia. Cada cor é um assunto.</p>
+  </div>
+
+  <div class="box tip">
+    <span class="tag">Como usar</span>
+    <p>Ligue o <b>modo memorização</b>: só o título aparece, você tenta lembrar o conteúdo e toca para conferir. Quando souber de cor, marque <b>Já sei</b>; o filtro "Faltam" mostra só o que ainda falta. Copiar os post-its à mão, em papel de verdade, ajuda a decorar.</p>
+  </div>
+
+  <div class="filters" id="piFilters" role="group" aria-label="Filtrar post-its por assunto"></div>
+  <div class="pi-bar">
+    <div class="filters" id="piShow" role="group" aria-label="Mostrar">
+      <button type="button" data-s="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-s="faltam" aria-pressed="false">Faltam</button>
+      <button type="button" data-s="sei" aria-pressed="false">Já sei</button>
+    </div>
+    <div class="btns">
+      <button class="btn ghost" id="piQuiz" type="button" aria-pressed="false">Modo memorização</button>
+      <button class="btn ghost" id="piPrint" type="button">Imprimir</button>
+    </div>
+  </div>
+  <p class="count-line" id="piCount" aria-live="polite"></p>
+  <div class="pi-grid" id="piGrid"></div>
+  <p class="small pi-print-note">Para imprimir, escolha os post-its com os filtros. A impressão sai em quadrados de 7,6 cm, o tamanho de um post-it comum, prontos para recortar.</p>
+</section>

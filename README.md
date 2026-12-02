@@ -69,6 +69,7 @@ Método para a redação de Soldado PMPE (Edital 001/2026, banca Instituto AOCP)
 11. Redações nota 40 (64 redações de 20 linhas com marcações: uma por tema, incluindo os 9 das aulas, e uma segunda versão de 13 temas de chance alta)
 12. Laboratório (montador de redação, contador de 20 linhas, cronômetro, autoavaliação)
 13. Plano de treino de 4 semanas e checklist do dia da prova
+14. Post-its de revisão (44 notas em 6 cores, com modo memorização, "Já sei" salvo no navegador e impressão no tamanho de post-it)
 
 Exercícios: teses, fuga ao tema, conectivos e gramática. Progresso, rascunhos e respostas ficam salvos no navegador.
 
@@ -76,7 +77,7 @@ Sistema (jogo): cada questão, item de V/F e flashcard rende XP; há nível e ra
 
 ## Editar e gerar de novo
 
-Os fontes ficam em `ebook/redacao-src/` (capítulos em HTML; dados em `modelos.js`, `repertorios.js`, `temas.js`, `quiz.js`; lógica em `99-app.js`). Depois de editar:
+Os fontes ficam em `ebook/redacao-src/` (capítulos em HTML; dados em `modelos.js`, `repertorios.js`, `temas.js`, `quiz.js`, `postits.js`; lógica em `99-app.js`). Depois de editar:
 
 ```bash
 ./ebook/build-redacao.sh

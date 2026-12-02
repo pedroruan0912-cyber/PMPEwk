@@ -360,7 +360,7 @@ function count(){
     ['Semana 1 · Base', ['Ler os capítulos 1 a 4','Calibrar a letra (capítulo 3)','Decorar os moldes de introdução e conclusão','Montar 1 redação no montador (tema: segurança pública)','Reescrever essa redação à mão em 20 linhas']],
     ['Semana 2 · Argumentação', ['Ler os capítulos 5 e 8','Decorar 8 repertórios coringa','Montar o kit de 3 temas (tese, 2 argumentos, repertórios)','Escrever 2 redações com cronômetro de 60 min','Fazer a autoavaliação das 2']],
     ['Semana 3 · Coesão e gramática', ['Fazer os exercícios dos capítulos 6 e 7','Escrever 2 redações sem o montador','Anotar os 5 erros que você mais repete','Reescrever o pior parágrafo da semana']],
-    ['Semana 4 · Simulado', ['Copiar à mão uma redação-modelo','Escrever 3 redações em condição de prova (rascunho + definitiva)','Revisar os kits de todos os temas','Ler o checklist do dia da prova']]
+    ['Semana 4 · Simulado', ['Copiar à mão uma redação-modelo','Escrever 3 redações em condição de prova (rascunho + definitiva)','Revisar os kits de todos os temas','Ler o checklist do dia da prova','Revisar os post-its no modo memorização']]
   ];
   const F = ['Falei do recorte do tema, não só do assunto geral','Tese clara no fim da introdução','Exatamente 20 linhas, no mapa 4-6-6-4','Recuo em todos os parágrafos e nenhuma linha pulada','Nenhum nome, assinatura ou marca que identifique','Sem 1ª pessoa, gírias, perguntas ou exclamações','Revisei vírgulas, crases, acentos e concordância','Letra legível, caneta azul ou preta, sem espaçar letras e palavras para encher linhas','Transcrevi tudo para a folha definitiva'];
   let p = store.get('plan', {});
@@ -369,6 +369,45 @@ function count(){
   ).join('');
   $('#finalChecks').innerHTML = F.map((it, i) => `<li><label><input type="checkbox" id="f_${i}" data-k="f${i}"><span>${esc(it)}</span></label></li>`).join('');
   $$('#weeks input, #finalChecks input').forEach(el => { el.checked = !!p[el.dataset.k]; el.addEventListener('change', () => { p[el.dataset.k] = el.checked; store.set('plan', p); }); });
+})();
+
+// ---------- post-its de revisão ----------
+(function(){
+  const fmt = s => esc(s).replace(/\*([^*]+)\*/g, '<b>$1</b>');
+  let cat = 'todos', mode = 'todos', quiz = false;
+  const open = new Set();
+  const known = store.get('postits', {});
+  const grid = $('#piGrid');
+  $('#piFilters').innerHTML = ['todos', ...Object.keys(POSTIT_CATS)].map(c =>
+    `<button type="button" data-c="${c}" aria-pressed="${c === cat}">${c === 'todos' ? 'Todos os assuntos' : esc(POSTIT_CATS[c])}</button>`).join('');
+  function render(focusSel){
+    const list = POSTITS.filter(p => (cat === 'todos' || p.c === cat) && (mode === 'todos' || (mode === 'sei') === !!known[p.id]));
+    const sei = POSTITS.filter(p => known[p.id]).length;
+    $('#piCount').textContent = `${list.length} post-its na tela · você já sabe ${sei} de ${POSTITS.length}`;
+    grid.innerHTML = list.length ? list.map(p => {
+      const closed = quiz && !open.has(p.id);
+      return `<article class="pi c-${p.c}${closed ? ' closed' : ''}">`
+        + `<div class="pi-top"><span class="pi-cat">${esc(POSTIT_CATS[p.c])}</span><label class="pi-know"><input type="checkbox" data-k="${p.id}"${known[p.id] ? ' checked' : ''}> Já sei</label></div>`
+        + `<h4>${fmt(p.t)}</h4>`
+        + (quiz ? `<button class="pi-reveal" type="button" data-o="${p.id}" aria-expanded="${!closed}">${closed ? 'Tente lembrar e toque para ver' : 'Esconder'}</button>` : '')
+        + `<ul class="pi-body">${p.l.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></article>`;
+    }).join('') : '<p class="small">Nenhum post-it neste filtro.</p>';
+    if(focusSel){ const el = $(focusSel, grid); if(el) el.focus(); }
+  }
+  grid.addEventListener('change', e => {
+    const k = e.target.dataset.k; if(!k) return;
+    if(e.target.checked) known[k] = true; else delete known[k];
+    store.set('postits', known); render(`[data-k="${k}"]`);
+  });
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('[data-o]'); if(!b) return;
+    const id = b.dataset.o; open.has(id) ? open.delete(id) : open.add(id); render(`[data-o="${id}"]`);
+  });
+  $('#piFilters').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; cat = b.dataset.c; $$('#piFilters button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
+  $('#piShow').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; mode = b.dataset.s; $$('#piShow button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
+  $('#piQuiz').addEventListener('click', e => { quiz = !quiz; open.clear(); e.currentTarget.setAttribute('aria-pressed', String(quiz)); render(); });
+  $('#piPrint').addEventListener('click', () => window.print());
+  render();
 })();
 
 // ---------- início ----------

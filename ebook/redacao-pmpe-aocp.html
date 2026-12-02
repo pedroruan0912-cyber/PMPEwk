@@ -283,6 +283,51 @@ td.wrong{color:var(--red)} td.right{color:var(--ok)}
 .steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--f-mono);font-size:.8rem;font-weight:600;display:grid;place-items:center}
 .out{white-space:pre-wrap;background:var(--paper);border:1px dashed var(--rule);border-radius:8px;padding:12px 14px;font-size:.98rem;min-height:60px}
 .timer{font-family:var(--f-mono);font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---------- post-its: papel colorido com tinta escura nos dois temas ---------- */
+:root{--pi-yel:#FFF1A6;--pi-pink:#FFD2E1;--pi-blue:#CFE4FF;--pi-green:#D6F1C8;--pi-orange:#FFDDB5;--pi-lilac:#E3D6FF;--pi-ink:#1F2328;--pi-shadow:rgba(20,30,40,.2)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pi-yel:#E2D27A;--pi-pink:#E2AFC2;--pi-blue:#A8C5E8;--pi-green:#B2D3A4;--pi-orange:#E2B98C;--pi-lilac:#C2B3E6;--pi-shadow:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--pi-yel:#E2D27A;--pi-pink:#E2AFC2;--pi-blue:#A8C5E8;--pi-green:#B2D3A4;--pi-orange:#E2B98C;--pi-lilac:#C2B3E6;--pi-shadow:rgba(0,0,0,.5)}
+.pi-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
+.pi-bar .filters,.pi-bar .btns{margin:6px 0}
+.pi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px 18px;margin:16px 0 8px;padding:4px}
+.pi{--bg:var(--pi-yel);color-scheme:light;position:relative;display:flex;flex-direction:column;min-height:220px;background:var(--bg);color:var(--pi-ink);padding:14px 16px 16px;box-shadow:0 1px 1px rgba(0,0,0,.08),0 12px 14px -10px var(--pi-shadow);transform:rotate(-1deg);transition:transform .15s}
+.pi::before{content:"";position:absolute;inset:0 0 auto;height:24px;background:linear-gradient(rgba(0,0,0,.07),rgba(0,0,0,0));pointer-events:none}
+.pi:nth-child(3n+2){transform:rotate(.8deg)}
+.pi:nth-child(3n){transform:rotate(-.4deg)}
+.pi:hover,.pi:focus-within{transform:none}
+.pi.c-estr{--bg:var(--pi-pink)} .pi.c-con{--bg:var(--pi-blue)} .pi.c-gram{--bg:var(--pi-green)} .pi.c-rep{--bg:var(--pi-orange)} .pi.c-dia{--bg:var(--pi-lilac)}
+.pi :focus-visible{outline-color:var(--pi-ink)}
+.pi-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pi-cat{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;opacity:.72}
+.pi-know{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-display);font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.pi-know input{width:16px;height:16px;margin:0;accent-color:var(--pi-ink)}
+.pi h4{font-family:var(--f-hand);font-weight:700;font-size:1.22rem;line-height:1.15;margin:8px 0 6px}
+.pi-body{list-style:none;margin:0;padding:0;font-family:var(--f-hand);font-size:1.02rem;line-height:1.3}
+.pi-body li{position:relative;margin:0 0 4px;padding-left:14px}
+.pi-body li::before{content:"–";position:absolute;left:0}
+.pi-body b{font-weight:700}
+.pi.closed .pi-body{display:none}
+.pi-reveal{order:2;align-self:flex-start;margin-top:auto;padding:6px 0 0;border:0;background:none;color:var(--pi-ink);font-family:var(--f-display);font-weight:600;font-size:.8rem;text-decoration:underline}
+.pi.closed .pi-reveal{flex:1;align-self:stretch;margin-top:6px;padding:10px;border:1.5px dashed rgba(0,0,0,.35);border-radius:6px;font-family:var(--f-hand);font-weight:400;font-size:1rem;text-decoration:none}
+#piQuiz[aria-pressed="true"]{background:var(--pen);color:var(--pen-ink)}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  :root{--pi-yel:#FFF1A6 !important;--pi-pink:#FFD2E1 !important;--pi-blue:#CFE4FF !important;--pi-green:#D6F1C8 !important;--pi-orange:#FFDDB5 !important;--pi-lilac:#E3D6FF !important;--paper:#fff !important;--ink:#16202E !important;--surface:#fff !important}
+  body{background:#fff}
+  body::before,.side,.topbar,.scrim,.pager,.mark-read{display:none!important}
+  .app{display:block}
+  .content{padding:0}
+  .view{max-width:none}
+  #postits .chap-head,#postits .box,#postits .filters,#postits .pi-bar,#postits .count-line,.pi-print-note{display:none!important}
+  .pi-grid{grid-template-columns:repeat(2,76mm);gap:6mm;justify-content:center;margin:0;padding:0}
+  .pi{width:76mm;height:76mm;min-height:0;padding:4mm 5mm;transform:none!important;box-shadow:none;border:.3mm solid #b8b8b8;overflow:hidden;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pi.closed .pi-body{display:block}
+  .pi-reveal,.pi-know{display:none!important}
+  .pi h4{font-size:13.5pt;margin:2mm 0 1.5mm}
+  .pi-body{font-size:11pt;line-height:1.2}
+}
 </style>
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 </head>
@@ -297,7 +342,7 @@ td.wrong{color:var(--red)} td.right{color:var(--ok)}
   <header class="topbar">
     <button class="icon-btn menu-btn" id="menuBtn" aria-controls="side" aria-expanded="false">Sumário</button>
     <span class="where" id="where">Início</span>
-    <span class="read-prog" id="readProg" title="Capítulos marcados como lidos">0/13 lidos</span>
+    <span class="read-prog" id="readProg" title="Capítulos marcados como lidos">0/14 lidos</span>
     <button class="icon-btn" id="themeBtn" aria-label="Alternar tema claro/escuro">Tema</button>
   </header>
   <div class="content">
@@ -330,6 +375,7 @@ td.wrong{color:var(--red)} td.right{color:var(--ok)}
     <li><div><a href="#aulas">Aulas AOCP</a>: os esqueletos, as expressões e os 9 temas trabalhados no curso para a PMPE 2027.</div></li>
     <li><div><a href="#modelos">Redações nota 40</a>: 64 textos de 20 linhas com marcação de cada parte: um para cada tema provável, incluindo os das aulas, e uma segunda versão para 13 temas de chance alta.</div></li>
     <li><div><a href="#lab">Laboratório</a> e <a href="#plano">Plano de treino</a>: escreva, conte as linhas, monte sua redação e se autoavalie.</div></li>
+    <li><div><a href="#postits">Post-its de revisão</a>: o e-book em 44 notas curtas, com modo memorização e impressão no tamanho de post-it.</div></li>
   </ol>
   <p class="small">Seu progresso (capítulos lidos, exercícios e rascunhos) fica salvo apenas neste navegador.</p>
 </section>
@@ -1097,6 +1143,36 @@ td.wrong{color:var(--red)} td.right{color:var(--ok)}
     <span class="tag">No dia</span>
     <p>Leve caneta esferográfica de tinta azul ou preta (item 12.7 do edital) e uma reserva. Escreva primeiro no rascunho, conte as 20 linhas e só então passe a limpo. Nunca deixe de transcrever para a folha definitiva: o rascunho não é corrigido.</p>
   </div>
+</section>
+
+<!-- ======================= 14. POST-ITS ======================= -->
+<section class="view" id="postits" data-title="Post-its de revisão" hidden>
+  <div class="chap-head">
+    <span class="eyebrow">Capítulo 14</span>
+    <h2>Post-its de revisão</h2>
+    <p>O e-book inteiro em notas curtas, para revisar em poucos minutos por dia. Cada cor é um assunto.</p>
+  </div>
+
+  <div class="box tip">
+    <span class="tag">Como usar</span>
+    <p>Ligue o <b>modo memorização</b>: só o título aparece, você tenta lembrar o conteúdo e toca para conferir. Quando souber de cor, marque <b>Já sei</b>; o filtro "Faltam" mostra só o que ainda falta. Copiar os post-its à mão, em papel de verdade, ajuda a decorar.</p>
+  </div>
+
+  <div class="filters" id="piFilters" role="group" aria-label="Filtrar post-its por assunto"></div>
+  <div class="pi-bar">
+    <div class="filters" id="piShow" role="group" aria-label="Mostrar">
+      <button type="button" data-s="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-s="faltam" aria-pressed="false">Faltam</button>
+      <button type="button" data-s="sei" aria-pressed="false">Já sei</button>
+    </div>
+    <div class="btns">
+      <button class="btn ghost" id="piQuiz" type="button" aria-pressed="false">Modo memorização</button>
+      <button class="btn ghost" id="piPrint" type="button">Imprimir</button>
+    </div>
+  </div>
+  <p class="count-line" id="piCount" aria-live="polite"></p>
+  <div class="pi-grid" id="piGrid"></div>
+  <p class="small pi-print-note">Para imprimir, escolha os post-its com os filtros. A impressão sai em quadrados de 7,6 cm, o tamanho de um post-it comum, prontos para recortar.</p>
 </section>
   </div>
 </div>
@@ -4316,6 +4392,74 @@ gram:[
 ]
 };
 
+// ---------- post-its de revisão (capítulo 14) ----------
+// c = categoria, t = título, l = linhas; *texto* vira negrito
+const POSTIT_CATS = {
+  prova: 'A prova',
+  estr: 'Estrutura',
+  con: 'Conectivos',
+  gram: 'Gramática',
+  rep: 'Repertórios',
+  dia: 'Dia da prova'
+};
+const POSTITS = [
+// ---------- A prova ----------
+{id:'prova', c:'prova', t:'A prova', l:['*40 pontos*; mínimo de *12* para não ser eliminado','15 a 20 linhas. Minha meta: *exatamente 20*','O que passa da linha 20 não é lido','Caneta esferográfica *azul ou preta*','O rascunho não é corrigido']},
+{id:'criterios', c:'prova', t:'Os 4 critérios · 10 pontos cada', l:['*1.* Tema, informatividade e argumentação','*2.* Coesão e coerência','*3.* Estrutura textual','*4.* Gramática, inclusive a *legibilidade*']},
+{id:'zero', c:'prova', t:'O que zera (item 12.8)', l:['Fugir do tema','Não fazer dissertação (narração, carta, tópicos)','Lápis ou tinta que não seja azul ou preta','Letra ilegível ou *espaçar letras e palavras*','Não passar para a folha definitiva','Identificar-se: nome, sinal, desenho, recado']},
+{id:'tom', c:'prova', t:'Tom de futuro policial', l:['Soluções dentro da *Constituição*, da *lei* e dos *direitos humanos*','Nunca: "bandido bom é bandido morto", pena de morte, ataque a político pelo nome']},
+{id:'proibido', c:'prova', t:'Fora da redação', l:['"Eu acho", "na minha opinião"','"A gente", gírias, "etc."','Perguntas e exclamações','"Desde os primórdios", "nos dias de hoje"','Use: "Observa-se que...", "É fundamental que..."']},
+{id:'tangenciar', c:'prova', t:'Tangenciar custa caro', l:['Falar do assunto geral sem o recorte não zera, mas derruba o critério 1','Repita as palavras do tema na introdução, nos tópicos frasais e na conclusão']},
+
+// ---------- Estrutura ----------
+{id:'mapa', c:'estr', t:'Mapa 4-6-6-4', l:['Linhas *1 a 4*: introdução','Linhas *5 a 10*: desenvolvimento 1','Linhas *11 a 16*: desenvolvimento 2','Linhas *17 a 20*: conclusão','A última frase termina na linha 20']},
+{id:'intro', c:'estr', t:'Introdução · 4 linhas', l:['*1.* Repertório de abertura','*2.* O problema, com as palavras do tema','*3.* *Tese* + anúncio dos 2 argumentos']},
+{id:'desenv', c:'estr', t:'Desenvolvimento · 6 linhas', l:['*1.* Tópico frasal: conectivo + argumento','*2.* Repertório que prova o argumento','*3.* Explicação: causa e consequência','*4.* Fechamento ligado ao tema']},
+{id:'concl', c:'estr', t:'Conclusão · 4 linhas', l:['Conectivo de conclusão + retomada da tese','Proposta: *agente* + *ação* + *meio* + *finalidade*','Quem? Faz o quê? Como? Para quê?']},
+{id:'prop-aulas', c:'estr', t:'Proposta das aulas', l:['Agente + Ação + Meio/Modo + Detalhamento + Efeito','Ideal: *2 ações*, uma para cada tese','Divida os agentes quando o tema pedir (Estado e sociedade)']},
+{id:'tese', c:'estr', t:'Fórmula da tese', l:['[Tema] *persiste* / *é essencial*, *sobretudo em razão de* [argumento 1] *e de* [argumento 2].','A tese responde à pergunta do tema']},
+{id:'leitura', c:'estr', t:'Ler o tema em 4 passos', l:['*1.* Circule as palavras-chave','*2.* Ache o recorte','*3.* Transforme em pergunta: a tese é a resposta','*4.* Use os textos motivadores, sem copiar']},
+{id:'tipos', c:'estr', t:'Tipo de tema → argumentos', l:['"Desafios" → 2 causas ou obstáculos','"Importância" → 2 benefícios','"Impactos" → 2 efeitos','"Caminhos" → 1 causa + 1 solução','Pergunta → 2 razões do seu lado']},
+{id:'causas', c:'estr', t:'6 causas coringa (escolha 2)', l:['Omissão ou ineficiência do Estado','Impunidade','Cultura e educação','Desigualdade social','Tecnologia e redes sociais','Desconfiança nas instituições']},
+{id:'agentes', c:'estr', t:'Agentes da proposta', l:['Governo Federal / Ministério da Justiça','Governo do Estado / SDS-PE','Polícia Militar','Escolas / Ministério da Educação','Mídia','Congresso, Judiciário, Ministério Público','Família e ONGs']},
+{id:'molde-cf', c:'estr', t:'Molde da Constituição', l:['"A Constituição Federal de 1988 assegura, em seu artigo __, __. Entretanto, __ evidencia que essa garantia nem sempre se cumpre na prática. Tal problema está associado à __ e à __."']},
+{id:'molde-concl', c:'estr', t:'Molde da conclusão', l:['"Portanto, é necessário enfrentar __. Para isso, [agente] deve [ação], por meio de [meio], a fim de [finalidade]. Somente assim, __."']},
+
+// ---------- Conectivos ----------
+{id:'abrir', c:'con', t:'Um conectivo por parágrafo', l:['Introdução: *No entanto*, *Entretanto*','D1: *Em primeiro lugar*, *Primeiramente*','D2: *Além disso*, *Ademais*, *Outrossim*','Conclusão: *Portanto*, *Logo*, *Diante do exposto*']},
+{id:'dentro', c:'con', t:'Dentro do parágrafo', l:['Nesse sentido · Sob essa ótica','Isso ocorre porque','de modo que · o que resulta em','Consequentemente · Por conseguinte']},
+{id:'causacons', c:'con', t:'Causa, consequência, finalidade', l:['*Causa*: porque, pois, visto que, uma vez que, devido a','*Consequência*: de modo que, por conseguinte, consequentemente','*Finalidade*: a fim de, para que, com o intuito de']},
+{id:'concessao', c:'con', t:'Concessão pede subjuntivo', l:['Embora a lei *seja* rígida, ... (nunca "é")','Também: ainda que, mesmo que, conquanto','"Apesar de" vai com infinitivo: apesar de a lei *ser* rígida']},
+{id:'troque', c:'con', t:'Troque', l:['onde → *em que* (se não for lugar)','sendo que → *e*','a nível de → *em relação a*','o mesmo → um pronome','ao invés de → *em vez de*','afim de → *a fim de*','na medida que → *à medida que*']},
+{id:'varie', c:'con', t:'Varie os conectivos', l:['Três "além disso" custam pontos no critério 2','Se a conclusão abre com "Portanto", não use "portanto" antes','Conectivo errado é incoerência: qual é a relação entre as ideias?']},
+
+// ---------- Gramática ----------
+{id:'virgula', c:'gram', t:'Vírgula em 5 regras', l:['✔ depois de conectivo no início da frase','✔ para isolar expressão deslocada','✔ antes de mas, porém, pois, o que','✔ para isolar o aposto','✘ entre sujeito e verbo ou entre verbo e complemento']},
+{id:'haver', c:'gram', t:'Haver, existir, fazer', l:['*Havia* muitos casos (haver = existir: singular)','*Existem* muitos problemas','*Faz* dez anos que a lei existe']},
+{id:'crase', c:'gram', t:'Crase', l:['Cabe *à* sociedade (a + a)','Leva *a* mudanças (plural sem artigo)','Nunca antes de verbo nem de palavra masculina','*À* medida que']},
+{id:'regencia', c:'gram', t:'Regência e pronome', l:['Assistir *ao* problema','Visar *ao* bem-estar','*Parece-me* (não comece frase com me, te, se)']},
+{id:'pares', c:'gram', t:'Não confunda', l:['*mas* (oposição) × *mais* (quantidade)','*mal* (oposto de bem) × *mau* (oposto de bom)','*há* (passado) × *a* (futuro, distância)','*tem* (um) × *têm* (vários)']},
+{id:'acentos', c:'gram', t:'Acentos', l:['Sem acento: ideia, assembleia, heroico, plateia','Com acento: polícia, violência, público, vítima, índice, contemporâneo']},
+{id:'sinonimos', c:'gram', t:'Não repita: troque', l:['violência → criminalidade, essa problemática','polícia → corporação, forças de segurança','Estado → poder público, autoridades','população → sociedade, cidadãos','problema → impasse, desafio, entrave']},
+{id:'curtas', c:'gram', t:'Frases curtas', l:['Passou de duas linhas e meia? Divida em duas','Frase curta erra menos','Evite "todos", "nunca", "sempre": use "muitos", "frequentemente"']},
+
+// ---------- Repertórios ----------
+{id:'regra-rep', c:'rep', t:'Regra do repertório', l:['*Cite* (quem e o quê) + *explique* + *ligue* ao tema','Um repertório em cada desenvolvimento','Esqueceu o número? Escreva sem ele. Nunca invente']},
+{id:'nome', c:'rep', t:'Nome completo primeiro', l:['1ª menção: "*Constituição Federal de 1988*"','Depois: "a Constituição" ou "a Carta Magna"','Nada de siglas sozinhas, como "CF/88"']},
+{id:'cf', c:'rep', t:'Constituição Federal de 1988', l:['Art. *5º*: igualdade, vida e segurança','Art. *6º*: direitos sociais','Art. *144*: segurança pública, "dever do Estado, direito e responsabilidade de todos"','Art. *205*: educação','Art. *227*: criança e adolescente, "absoluta prioridade"']},
+{id:'pensadores', c:'rep', t:'Pensadores coringa', l:['*Hobbes*: sem Estado, "guerra de todos contra todos"','*Beccaria*: a certeza da punição previne mais que a pena severa','*Durkheim*: anomia, normas fracas favorecem o crime','*Bobbio*: o desafio é proteger os direitos','*Bauman*: modernidade líquida','*Arendt*: banalidade do mal']},
+{id:'cidadania', c:'rep', t:'Educação e cidadania', l:['*Paulo Freire*: "Educação não transforma o mundo. Educação muda pessoas. Pessoas transformam o mundo."','*Milton Santos*: "cidadania mutilada"','*Gilberto Dimenstein*: "O Cidadão de Papel"']},
+{id:'leis', c:'rep', t:'Leis e documentos coringa', l:['*SUSP* (Lei 13.675/2018): integra as polícias','*Lei Maria da Penha* (Lei 11.340/2006)','*ECA* (Lei 8.069/1990)','*Declaração Universal dos Direitos Humanos* (1948)','*Agenda 2030 da ONU*: ODS 16, paz e justiça']},
+
+// ---------- Dia da prova ----------
+{id:'tempo', c:'dia', t:'60 minutos', l:['10 min: ler e planejar','25 min: rascunho','5 min: ajustar para 20 linhas','5 min: revisar a gramática','15 min: passar a limpo']},
+{id:'folha', c:'dia', t:'Na folha definitiva', l:['Recuo em todo parágrafo','Não pule linha entre parágrafos','Respeite as margens','Errou? Um traço simples e a palavra certa ao lado','Nada de corretivo']},
+{id:'ganhar', c:'dia', t:'Faltou 1 linha', l:['Detalhe o repertório (autor, obra)','Acrescente uma consequência','Inclua um exemplo','Na proposta, acrescente o meio ou a finalidade']},
+{id:'perder', c:'dia', t:'Sobrou 1 linha', l:['Troque conectivo longo por "Portanto,"','Corte "extremamente", "muito", "de fato"','Junte frases com "pois" ou "o que"','Tire o segundo exemplo']},
+{id:'titulo', c:'dia', t:'Título?', l:['Só se a proposta pedir','Título na linha 1 pode contar como linha e desmontar o 4-6-6-4','No dia, leia a instrução da folha']},
+{id:'entregar', c:'dia', t:'Antes de entregar', l:['Recorte do tema e tese clara','20 linhas no 4-6-6-4, com recuo','Sem nome, sinal ou recado','Sem 1ª pessoa','Vírgula, crase, acento e concordância revisados','Tudo passado para a folha definitiva']}
+];
+
 // ---------- armazenamento local (pode falhar em janela privada) ----------
 const store = {
   get(k, d){ try{ const v = localStorage.getItem('red40:'+k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -4678,7 +4822,7 @@ function count(){
     ['Semana 1 · Base', ['Ler os capítulos 1 a 4','Calibrar a letra (capítulo 3)','Decorar os moldes de introdução e conclusão','Montar 1 redação no montador (tema: segurança pública)','Reescrever essa redação à mão em 20 linhas']],
     ['Semana 2 · Argumentação', ['Ler os capítulos 5 e 8','Decorar 8 repertórios coringa','Montar o kit de 3 temas (tese, 2 argumentos, repertórios)','Escrever 2 redações com cronômetro de 60 min','Fazer a autoavaliação das 2']],
     ['Semana 3 · Coesão e gramática', ['Fazer os exercícios dos capítulos 6 e 7','Escrever 2 redações sem o montador','Anotar os 5 erros que você mais repete','Reescrever o pior parágrafo da semana']],
-    ['Semana 4 · Simulado', ['Copiar à mão uma redação-modelo','Escrever 3 redações em condição de prova (rascunho + definitiva)','Revisar os kits de todos os temas','Ler o checklist do dia da prova']]
+    ['Semana 4 · Simulado', ['Copiar à mão uma redação-modelo','Escrever 3 redações em condição de prova (rascunho + definitiva)','Revisar os kits de todos os temas','Ler o checklist do dia da prova','Revisar os post-its no modo memorização']]
   ];
   const F = ['Falei do recorte do tema, não só do assunto geral','Tese clara no fim da introdução','Exatamente 20 linhas, no mapa 4-6-6-4','Recuo em todos os parágrafos e nenhuma linha pulada','Nenhum nome, assinatura ou marca que identifique','Sem 1ª pessoa, gírias, perguntas ou exclamações','Revisei vírgulas, crases, acentos e concordância','Letra legível, caneta azul ou preta, sem espaçar letras e palavras para encher linhas','Transcrevi tudo para a folha definitiva'];
   let p = store.get('plan', {});
@@ -4687,6 +4831,45 @@ function count(){
   ).join('');
   $('#finalChecks').innerHTML = F.map((it, i) => `<li><label><input type="checkbox" id="f_${i}" data-k="f${i}"><span>${esc(it)}</span></label></li>`).join('');
   $$('#weeks input, #finalChecks input').forEach(el => { el.checked = !!p[el.dataset.k]; el.addEventListener('change', () => { p[el.dataset.k] = el.checked; store.set('plan', p); }); });
+})();
+
+// ---------- post-its de revisão ----------
+(function(){
+  const fmt = s => esc(s).replace(/\*([^*]+)\*/g, '<b>$1</b>');
+  let cat = 'todos', mode = 'todos', quiz = false;
+  const open = new Set();
+  const known = store.get('postits', {});
+  const grid = $('#piGrid');
+  $('#piFilters').innerHTML = ['todos', ...Object.keys(POSTIT_CATS)].map(c =>
+    `<button type="button" data-c="${c}" aria-pressed="${c === cat}">${c === 'todos' ? 'Todos os assuntos' : esc(POSTIT_CATS[c])}</button>`).join('');
+  function render(focusSel){
+    const list = POSTITS.filter(p => (cat === 'todos' || p.c === cat) && (mode === 'todos' || (mode === 'sei') === !!known[p.id]));
+    const sei = POSTITS.filter(p => known[p.id]).length;
+    $('#piCount').textContent = `${list.length} post-its na tela · você já sabe ${sei} de ${POSTITS.length}`;
+    grid.innerHTML = list.length ? list.map(p => {
+      const closed = quiz && !open.has(p.id);
+      return `<article class="pi c-${p.c}${closed ? ' closed' : ''}">`
+        + `<div class="pi-top"><span class="pi-cat">${esc(POSTIT_CATS[p.c])}</span><label class="pi-know"><input type="checkbox" data-k="${p.id}"${known[p.id] ? ' checked' : ''}> Já sei</label></div>`
+        + `<h4>${fmt(p.t)}</h4>`
+        + (quiz ? `<button class="pi-reveal" type="button" data-o="${p.id}" aria-expanded="${!closed}">${closed ? 'Tente lembrar e toque para ver' : 'Esconder'}</button>` : '')
+        + `<ul class="pi-body">${p.l.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></article>`;
+    }).join('') : '<p class="small">Nenhum post-it neste filtro.</p>';
+    if(focusSel){ const el = $(focusSel, grid); if(el) el.focus(); }
+  }
+  grid.addEventListener('change', e => {
+    const k = e.target.dataset.k; if(!k) return;
+    if(e.target.checked) known[k] = true; else delete known[k];
+    store.set('postits', known); render(`[data-k="${k}"]`);
+  });
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('[data-o]'); if(!b) return;
+    const id = b.dataset.o; open.has(id) ? open.delete(id) : open.add(id); render(`[data-o="${id}"]`);
+  });
+  $('#piFilters').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; cat = b.dataset.c; $$('#piFilters button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
+  $('#piShow').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; mode = b.dataset.s; $$('#piShow button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
+  $('#piQuiz').addEventListener('click', e => { quiz = !quiz; open.clear(); e.currentTarget.setAttribute('aria-pressed', String(quiz)); render(); });
+  $('#piPrint').addEventListener('click', () => window.print());
+  render();
 })();
 
 // ---------- início ----------
