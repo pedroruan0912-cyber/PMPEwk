@@ -415,6 +415,35 @@ function count(){
   render();
 })();
 
+// ---------- PDF das redações ----------
+// Arquivo local: o link normal baixa o PDF. Dentro do visualizador do Claude, links de download não funcionam,
+// então o arquivo é entregue pela capacidade "downloads" (o visitante confirma o download).
+(function(){
+  const a = $('#pdfLink'), msg = $('#pdfMsg');
+  if(!a || !(window.claude && typeof window.claude.use === 'function')) return;
+  let framed = true; try { framed = window.self !== window.top; } catch(e) {}
+  let dl, ready = false;
+  window.claude.use('downloads').then(d => { dl = d; ready = true; }, () => { ready = true; });
+  a.addEventListener('click', async e => {
+    if(!dl){
+      if(framed){ e.preventDefault(); msg.textContent = ready ? 'O download não está disponível nesta tela. Abra o e-book em um computador ou baixe o arquivo redacoes-modelo-pmpe.pdf no repositório.' : 'Carregando... tente de novo em alguns segundos.'; }
+      return;
+    }
+    e.preventDefault();
+    msg.textContent = 'Preparando o PDF...';
+    try {
+      const r = await fetch(a.getAttribute('href'));
+      if(!r.ok) throw {code:'unavailable'};
+      await dl.save({filename:'redacoes-modelo-pmpe.pdf', data: await r.blob()});
+      msg.textContent = 'PDF salvo.';
+    } catch(err) {
+      const c = err && err.code;
+      msg.textContent = c === 'declined' ? '' : c === 'rate_limited' ? 'Já há um download aberto. Tente de novo em instantes.'
+        : 'Não foi possível baixar aqui. Abra o e-book em um computador ou baixe o arquivo redacoes-modelo-pmpe.pdf no repositório.';
+    }
+  });
+})();
+
 // ---------- início ----------
 renderQuiz('quizTese', 'tese', QUIZ.tese);
 renderQuiz('quizFuga', 'fuga', QUIZ.fuga);
