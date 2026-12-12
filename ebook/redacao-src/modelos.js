@@ -2434,5 +2434,497 @@ const MODELOS = [
     'O D2 mostra que o problema também é da indústria, o que deixa a argumentação mais completa.',
     'A proposta tem três agentes (família, escola e Congresso), cada um com uma ação clara.'
   ]
+},
+{
+  id:'m65', imp:true, prova:'Soldado PMPE 2024', curto:'Turismo sustentável',
+  tema:'Desafios para a promoção do turismo sustentável no Brasil',
+  tipo:'Tema real · Soldado PMPE 2024 (Instituto AOCP) · "desafios" pede dois obstáculos',
+  p:[
+    [
+      '{r}A Lei Geral do Turismo (Lei 11.771/2008) orienta a política do',
+      'setor pelo princípio do desenvolvimento justo e sustentável{/}. No Brasil, no',
+      'entanto, esse ideal enfrenta desafios, {t}sobretudo a exploração predatória',
+      'dos destinos e a exclusão das comunidades locais{/}.'
+    ],
+    [
+      'Em primeiro lugar, a falta de planejamento favorece o turismo',
+      'predatório. Em muitos destinos, o excesso de visitantes, o lixo e as',
+      'construções irregulares degradam as belezas que atraem os turistas.',
+      '{r}Fernando de Noronha mostra outro caminho: cobra uma taxa de preservação',
+      'ambiental e limita o número de visitantes{/}. Sob essa ótica, sem controle',
+      'e fiscalização, o turismo destrói o próprio patrimônio.'
+    ],
+    [
+      'Além disso, os benefícios do turismo nem sempre chegam a quem vive',
+      'nos destinos. Grandes empreendimentos encarecem o custo de vida e afastam',
+      'moradores tradicionais, como pescadores e artesãos. {r}A Agenda 2030 da ONU,',
+      'no ODS 8, defende um turismo sustentável que gere empregos e valorize a',
+      'cultura local{/}. Nesse sentido, excluir a comunidade contraria a própria',
+      'ideia de sustentabilidade.'
+    ],
+    [
+      'Portanto, o turismo sustentável depende de planejamento e inclusão.',
+      'Para isso, {p}o Ministério do Turismo, com estados e municípios, deve limitar',
+      'a visitação em áreas frágeis e capacitar moradores para o turismo de base',
+      'comunitária, a fim de preservar os destinos e distribuir a renda{/}.'
+    ]
+  ],
+  notas:[
+    'Este tema caiu de verdade para Soldado PMPE em 2024. A tese responde aos "desafios" com dois obstáculos: a exploração predatória e a exclusão das comunidades.',
+    'Fernando de Noronha é um repertório de Pernambuco que prova, com um caso real, que o controle de visitantes é possível.',
+    'O D2 usa o ODS 8 da Agenda 2030, repertório coringa para quase todo tema de sustentabilidade.',
+    'A proposta retoma os dois desenvolvimentos: o limite de visitação responde ao D1, e o turismo de base comunitária, ao D2.'
+  ]
+},
+{
+  id:'m66', imp:true, prova:'2º Tenente PMPE 2024', curto:'Idoso no mercado de trabalho',
+  tema:'Obstáculos para a inserção da pessoa idosa no mercado de trabalho brasileiro',
+  tipo:'Tema real · 2º Tenente PMPE 2024 (Instituto AOCP) · "obstáculos" pede dois problemas',
+  p:[
+    [
+      '{r}Segundo o Censo de 2022, os brasileiros com 60 anos ou mais já',
+      'somam cerca de 32 milhões, ou 15,6% da população{/}. Apesar disso, a inserção',
+      'da pessoa idosa no mercado de trabalho ainda é difícil, {t}sobretudo pelo',
+      'preconceito etário e pela falta de qualificação digital{/}.'
+    ],
+    [
+      'Em primeiro lugar, o etarismo fecha portas. Muitas empresas associam',
+      'a idade à lentidão e preferem contratar jovens, ignorando a experiência e',
+      'a responsabilidade dos mais velhos. {r}O Estatuto da Pessoa Idosa, no artigo',
+      '27, proíbe a discriminação e a fixação de idade máxima na admissão em',
+      'qualquer trabalho{/}. Nesse sentido, a lei existe, mas o preconceito ainda',
+      'decide muitas seleções.'
+    ],
+    [
+      'Além disso, a falta de qualificação digital afasta o idoso das',
+      'vagas. Com a automação, quase toda função exige computador, aplicativos',
+      'e sistemas on-line, que muitos não aprenderam a usar. Nesse contexto,',
+      '{r}a Reforma da Previdência de 2019 passou a exigir idade mínima para a',
+      'aposentadoria{/}, de modo que mais pessoas terão de trabalhar por mais tempo',
+      'sem estar preparadas.'
+    ],
+    [
+      'Portanto, é preciso abrir o mercado à experiência. Para isso, {p}o',
+      'Ministério do Trabalho, em parceria com o Sistema S, deve oferecer cursos',
+      'gratuitos de informática para pessoas idosas e incentivos às empresas que',
+      'as contratarem, a fim de garantir renda e dignidade nessa fase da vida{/}.'
+    ]
+  ],
+  notas:[
+    'Este tema caiu para 2º Tenente na mesma prova de 2024. A AOCP pode cobrar de Soldado um tema parecido.',
+    '"Obstáculos" pede dois problemas: o preconceito etário (D1) e a falta de qualificação digital (D2).',
+    'O dado do Censo 2022 abre o texto com informatividade, e o artigo 27 do Estatuto da Pessoa Idosa prova o argumento do D1.',
+    'A Reforma da Previdência liga o tema à realidade: as pessoas terão de trabalhar por mais tempo.'
+  ]
+},
+{
+  id:'m67', imp:true, curto:'Endividamento das famílias',
+  tema:'Os desafios para combater o endividamento das famílias brasileiras',
+  tipo:'Tema improvável · economia e consumo',
+  p:[
+    [
+      '{r}Segundo a Confederação Nacional do Comércio (CNC), cerca de oito',
+      'em cada dez famílias brasileiras estão endividadas{/}. Esse quadro persiste,',
+      '{t}sobretudo em razão do estímulo constante ao consumo e da falta de educação',
+      'financeira{/}.'
+    ],
+    [
+      'Em primeiro lugar, a sociedade atual estimula o consumo a todo',
+      'momento. Propagandas, redes sociais e crédito fácil no celular transformam',
+      'desejos em necessidades e incentivam compras parceladas. {r}Zygmunt Bauman,',
+      'em "Vida para Consumo", afirma que as pessoas passaram a ser avaliadas',
+      'pelo que consomem{/}. Dessa forma, muitas famílias se endividam para manter',
+      'uma aparência de bem-estar.'
+    ],
+    [
+      'Além disso, falta educação financeira à maior parte da população.',
+      'Sem aprender a planejar o orçamento, muitos usam o cartão de crédito e o',
+      'cheque especial, que têm juros altos, para pagar despesas básicas. Nesse',
+      'contexto, {r}a Lei do Superendividamento (Lei 14.181/2021) criou regras',
+      'para renegociar dívidas preservando o mínimo existencial{/}, o que mostra a',
+      'gravidade do problema.'
+    ],
+    [
+      'Portanto, o endividamento exige prevenção e apoio. Para isso, {p}as',
+      'escolas devem ensinar educação financeira, já prevista na Base Nacional',
+      'Comum Curricular, e os Procons devem divulgar a renegociação prevista em',
+      'lei, a fim de reduzir a inadimplência e proteger a renda das famílias{/}.'
+    ]
+  ],
+  notas:[
+    'Temas de economia parecem distantes da polícia, mas cursos preparatórios relatam que a AOCP já cobrou consumo e endividamento em prova de PM.',
+    'O dado da CNC abre o texto com informação concreta, e Bauman explica a causa cultural do problema.',
+    'O D2 cita uma lei específica (Lei 14.181/2021), o que mostra domínio do assunto.',
+    'A proposta tem dois agentes, escolas e Procons, cada um ligado a um desenvolvimento.'
+  ]
+},
+{
+  id:'m68', imp:true, curto:'Inclusão digital',
+  tema:'Os desafios da inclusão digital no Brasil',
+  tipo:'Tema improvável · tecnologia e cidadania',
+  p:[
+    [
+      '{r}O Marco Civil da Internet (Lei 12.965/2014) afirma que o acesso à',
+      'internet é essencial ao exercício da cidadania{/}. No Brasil, no entanto,',
+      'a inclusão digital ainda é incompleta, {t}sobretudo pela desigualdade na',
+      'qualidade do acesso e pela falta de habilidades digitais{/}.'
+    ],
+    [
+      'Em primeiro lugar, estar conectado não significa ter acesso de',
+      'qualidade. Nas classes mais pobres, a internet chega por planos de celular',
+      'com pouca franquia, o que dificulta estudar, trabalhar ou buscar serviços',
+      'públicos. {r}Segundo a pesquisa TIC Domicílios 2025, 87% dos usuários das',
+      'classes D e E acessam a rede apenas pelo celular{/}. Sob essa ótica, a',
+      'desigualdade social se repete no mundo digital.'
+    ],
+    [
+      'Além disso, muitos brasileiros não sabem usar a tecnologia com',
+      'segurança. Idosos e pessoas com pouca escolaridade têm dificuldade com',
+      'aplicativos bancários e serviços do governo e viram alvos fáceis de',
+      'golpes. {r}Paulo Freire defendia uma educação que tornasse o cidadão capaz',
+      'de ler o mundo de forma crítica{/}. Nesse sentido, a alfabetização digital',
+      'também protege direitos e evita fraudes.'
+    ],
+    [
+      'Portanto, incluir digitalmente é garantir cidadania. Para isso,',
+      '{p}o Governo Federal, com estados e municípios, deve ampliar a internet',
+      'gratuita em escolas e praças e oferecer cursos de alfabetização digital,',
+      'a fim de reduzir a desigualdade e proteger a população contra golpes{/}.'
+    ]
+  ],
+  notas:[
+    'Segundo cursos preparatórios, a AOCP já cobrou alfabetização digital em prova de PM.',
+    'A tese separa dois desafios: a qualidade do acesso (D1) e as habilidades digitais (D2).',
+    'O D2 liga o tema à segurança pública pelos golpes digitais, sem sair do recorte da inclusão.',
+    'Lei na introdução (Marco Civil) e dado no D1 (TIC Domicílios) dão precisão ao texto.'
+  ]
+},
+{
+  id:'m69', imp:true, curto:'Automedicação e internet',
+  tema:'Os riscos da automedicação e da busca por diagnósticos na internet',
+  tipo:'Tema improvável · saúde · "riscos" pede dois efeitos',
+  p:[
+    [
+      '{r}A Organização Mundial da Saúde define saúde como "um estado',
+      'de completo bem-estar físico, mental e social"{/}. A automedicação e os',
+      'diagnósticos feitos pela internet ameaçam esse ideal, {t}pois atrasam o',
+      'tratamento correto e provocam intoxicações{/}.'
+    ],
+    [
+      'Em primeiro lugar, o "diagnóstico" pesquisado na internet pode',
+      'esconder doenças graves. Sites e vídeos oferecem respostas rápidas, mas',
+      'não examinam o paciente nem consideram seu histórico. {r}Segundo pesquisa',
+      'do ICTQ com o Datafolha, 86% dos brasileiros admitiram se automedicar em',
+      '2024{/}. Dessa forma, muitos tratam apenas os sintomas e só procuram o médico',
+      'quando o quadro já se agravou.'
+    ],
+    [
+      'Além disso, o uso de remédios sem orientação causa intoxicações.',
+      'Analgésicos, calmantes e antibióticos tomados em excesso podem',
+      'lesar órgãos, causar dependência ou gerar resistência bacteriana. {r}Os',
+      'medicamentos lideram há décadas os registros de intoxicação do Sinitox,',
+      'sistema de informações tóxico-farmacológicas da Fiocruz{/}. Nesse sentido,',
+      'o remédio guardado em casa vira um risco.'
+    ],
+    [
+      'Portanto, é preciso combater a automedicação. Para isso, {p}o',
+      'Ministério da Saúde deve ampliar o atendimento nas unidades básicas e',
+      'promover campanhas sobre o uso correto de medicamentos, com apoio dos',
+      'farmacêuticos, a fim de evitar intoxicações e diagnósticos tardios{/}.'
+    ]
+  ],
+  notas:[
+    'Segundo cursos preparatórios, a AOCP já cobrou um tema sobre informações de saúde na internet em prova de PM.',
+    '"Riscos" pede dois efeitos: o diagnóstico tardio (D1) e a intoxicação (D2).',
+    'Os dados do ICTQ e da Fiocruz dão informatividade sem nenhum número inventado.',
+    'A finalidade da proposta retoma os dois riscos: intoxicações e diagnósticos tardios.'
+  ]
+},
+{
+  id:'m70', imp:true, curto:'Lixo plástico',
+  tema:'Os desafios para reduzir a poluição por plástico no Brasil',
+  tipo:'Tema improvável · meio ambiente e consumo',
+  p:[
+    [
+      '{r}Segundo estudo do WWF de 2019, o Brasil é o quarto maior produtor de',
+      'lixo plástico do mundo e recicla pouco mais de 1% desse material{/}. Reduzir',
+      'essa poluição é um desafio, {t}sobretudo em razão da cultura do descartável',
+      'e das falhas na coleta seletiva{/}.'
+    ],
+    [
+      'Em primeiro lugar, o consumo de descartáveis faz parte da',
+      'rotina. Copos, canudos, sacolas e embalagens são usados por poucos',
+      'minutos e levam séculos para se decompor, poluindo rios, mangues e',
+      'o mar. {r}A Agenda 2030 da ONU, no ODS 14, pede a redução da poluição',
+      'marinha{/}. Nesse sentido, a praticidade do plástico esconde um alto custo',
+      'ambiental.'
+    ],
+    [
+      'Além disso, a gestão dos resíduos ainda é falha. Muitos municípios',
+      'não têm coleta seletiva, e grande parte do lixo vai para aterros ou',
+      'lixões sem nenhuma triagem. {r}A Política Nacional de Resíduos Sólidos (Lei',
+      '12.305/2010) prevê a logística reversa e a responsabilidade compartilhada',
+      'entre poder público, empresas e consumidores{/}. Contudo, sem fiscalização,',
+      'a lei pouco muda a realidade.'
+    ],
+    [
+      'Portanto, enfrentar o lixo plástico exige mudar hábitos e gestão.',
+      'Para isso, {p}as prefeituras devem ampliar a coleta seletiva com apoio às',
+      'cooperativas de catadores, e as escolas devem promover campanhas contra',
+      'os descartáveis, a fim de proteger rios, mangues e o mar{/}.'
+    ]
+  ],
+  notas:[
+    'Segundo cursos preparatórios, a AOCP já cobrou um tema sobre o uso de canudos de plástico.',
+    'A tese tem uma causa cultural (os descartáveis) e uma estrutural (a gestão do lixo).',
+    'A Política Nacional de Resíduos Sólidos é o repertório-chave de qualquer tema sobre lixo.',
+    'Rios e mangues aproximam o texto da realidade de Pernambuco sem sair do tema.'
+  ]
+},
+{
+  id:'m71', imp:true, curto:'Trabalho por aplicativos',
+  tema:'Os desafios do trabalho por aplicativos no Brasil',
+  tipo:'Tema improvável · trabalho e economia',
+  p:[
+    [
+      '{r}Segundo o IBGE, cerca de 1,7 milhão de brasileiros trabalhavam por',
+      'meio de aplicativos em 2024{/}. Embora ofereça renda rápida, essa atividade',
+      'traz desafios, {t}sobretudo a precarização das condições de trabalho e os',
+      'riscos à segurança dos trabalhadores{/}.'
+    ],
+    [
+      'Em primeiro lugar, o trabalho por aplicativo é marcado pela',
+      'precarização. Sem carteira assinada, o trabalhador não tem férias,',
+      'descanso remunerado nem proteção garantida em caso de doença e cumpre',
+      'jornadas longas para compensar ganhos baixos. {r}O sociólogo Ricardo',
+      'Antunes chama esse processo de "uberização" do trabalho{/}. Dessa forma, a',
+      'flexibilidade prometida esconde a falta de direitos.'
+    ],
+    [
+      'Além disso, entregadores e motoristas estão expostos a riscos',
+      'diários. A pressão por mais corridas incentiva o excesso de velocidade,',
+      'e muitos trabalham à noite em áreas violentas, sujeitos a assaltos e',
+      'acidentes. {r}A Constituição Federal de 1988, no artigo 7º, garante aos',
+      'trabalhadores a redução dos riscos inerentes ao trabalho{/}. Nesse sentido,',
+      'a segurança desses profissionais não pode depender só deles.'
+    ],
+    [
+      'Portanto, o trabalho por aplicativo precisa de proteção. Para isso,',
+      '{p}o Congresso Nacional deve aprovar regras que garantam previdência e seguro',
+      'contra acidentes, e as plataformas devem limitar jornadas e oferecer pontos',
+      'de apoio, a fim de assegurar renda digna e segurança a esses trabalhadores{/}.'
+    ]
+  ],
+  notas:[
+    'Segundo cursos preparatórios, a AOCP já cobrou serviços por aplicativo em prova de polícia.',
+    'A tese une economia e segurança: a precarização (D1) e os riscos no trânsito e nas ruas (D2).',
+    '"Embora ofereça" usa a concessão com subjuntivo, um ponto de gramática que o critério 4 observa.',
+    'A proposta divide os agentes: o Congresso cria as regras, e as plataformas cumprem.'
+  ]
+},
+{
+  id:'m72', imp:true, curto:'Mulher no mercado de trabalho',
+  tema:'Os desafios para a igualdade de gênero no mercado de trabalho brasileiro',
+  tipo:'Tema improvável · gênero e trabalho (não é violência contra a mulher)',
+  p:[
+    [
+      '{r}A Constituição Federal de 1988, no artigo 7º, proíbe a diferença de',
+      'salários por motivo de sexo{/}. Na prática, porém, as mulheres ainda ganham',
+      'menos e têm menos oportunidades, {t}sobretudo pela sobrecarga do trabalho',
+      'doméstico e pelo preconceito nas empresas{/}.'
+    ],
+    [
+      'Em primeiro lugar, a dupla jornada limita a carreira feminina. Além',
+      'do emprego, a maior parte das tarefas de casa e do cuidado com filhos',
+      'e idosos ainda recai sobre as mulheres. {r}Segundo o IBGE, em 2022 elas',
+      'dedicaram, em média, 21,3 horas semanais a essas atividades, contra 11,7',
+      'horas dos homens{/}. Desse modo, sobra menos tempo para estudar e disputar',
+      'promoções.'
+    ],
+    [
+      'Além disso, o preconceito ainda pesa em contratações e promoções.',
+      'Há empresas que evitam contratar mulheres por receio da maternidade e que',
+      'as afastam de cargos de chefia por estereótipos de gênero. {r}O Relatório de',
+      'Transparência Salarial do Ministério do Trabalho mostra que elas recebem',
+      'cerca de 20% menos que os homens{/}. Sob essa ótica, a igualdade da lei ainda',
+      'não chegou ao salário.'
+    ],
+    [
+      'Portanto, a igualdade de gênero no trabalho exige ação conjunta.',
+      'Para isso, {p}o Ministério do Trabalho deve fiscalizar a Lei da Igualdade',
+      'Salarial (Lei 14.611/2023), e os municípios devem ampliar as vagas em',
+      'creches, a fim de reduzir a dupla jornada e garantir salários iguais{/}.'
+    ]
+  ],
+  notas:[
+    'Segundo cursos preparatórios, a AOCP já cobrou o lugar da mulher na sociedade do século XXI.',
+    'O recorte é o trabalho: falar de feminicídio ou de violência doméstica aqui seria tangenciar o tema.',
+    'Os dados do IBGE e do Ministério do Trabalho sustentam os dois argumentos com números oficiais.',
+    'As creches respondem ao D1 (dupla jornada), e a fiscalização da lei responde ao D2 (salários).'
+  ]
+},
+{
+  id:'m73', imp:true, curto:'Cobertura vacinal',
+  tema:'Os desafios para ampliar a cobertura vacinal no Brasil',
+  tipo:'Tema improvável · saúde pública',
+  p:[
+    [
+      '{r}Criado em 1973, o Programa Nacional de Imunizações tornou o Brasil',
+      'referência mundial em vacinação{/}. Nos últimos anos, no entanto, a cobertura',
+      'vacinal caiu, {t}sobretudo por causa da desinformação nas redes sociais e',
+      'das dificuldades de acesso aos postos de saúde{/}.'
+    ],
+    [
+      'Em primeiro lugar, as notícias falsas alimentam o medo das vacinas.',
+      'Boatos sobre efeitos colaterais inexistentes circulam rapidamente e levam',
+      'muitos pais a deixar de vacinar os filhos. {r}Com a queda da vacinação,',
+      'o sarampo voltou a circular, e o Brasil perdeu, em 2019, o certificado',
+      'de país livre da doença, recuperado só em 2024{/}. Nesse sentido, a',
+      'desinformação ameaça conquistas de décadas.'
+    ],
+    [
+      'Além disso, muitas famílias têm dificuldade de chegar às unidades',
+      'de saúde. Postos que funcionam só em horário comercial, filas e longas',
+      'distâncias nas áreas rurais afastam trabalhadores que não podem faltar',
+      'ao emprego. {r}A Constituição Federal de 1988, no artigo 196, define a saúde',
+      'como direito de todos e dever do Estado{/}. Dessa forma, facilitar o acesso',
+      'é cumprir esse dever.'
+    ],
+    [
+      'Portanto, ampliar a vacinação exige informação e acesso. Para isso,',
+      '{p}o Ministério da Saúde, com estados e municípios, deve promover campanhas',
+      'contra notícias falsas e levar a vacinação a escolas e a postos com horário',
+      'estendido, a fim de proteger a população de doenças já controladas{/}.'
+    ]
+  ],
+  notas:[
+    'Saúde pública é tema de atualidade que pode aparecer para qualquer cargo, inclusive de polícia.',
+    'O PNI dá contexto histórico, e a perda do certificado do sarampo é um fato concreto e verificável.',
+    'O D1 conversa com o tema das notícias falsas, e o D2, com a desigualdade de acesso.',
+    'A proposta ataca as duas causas: campanhas (D1) e vacinação nas escolas e em horário estendido (D2).'
+  ]
+},
+{
+  id:'m74', imp:true, curto:'Saneamento básico',
+  tema:'Os desafios para universalizar o saneamento básico no Brasil',
+  tipo:'Tema improvável · infraestrutura e saúde',
+  p:[
+    [
+      '{r}Segundo o Instituto Trata Brasil, quase metade dos brasileiros',
+      '(44,8%) não tem coleta de esgoto, e 16,9% não têm acesso à água tratada{/}.',
+      'Esse cenário persiste, {t}sobretudo pela falta histórica de investimentos e',
+      'pela exclusão das periferias{/}.'
+    ],
+    [
+      'Em primeiro lugar, o saneamento recebeu poucos investimentos por',
+      'décadas. Como as obras de esgoto ficam enterradas e demoram a ficar',
+      'prontas, muitos governos preferiram projetos mais visíveis. {r}O Marco Legal',
+      'do Saneamento (Lei 14.026/2020) fixou a meta de levar água tratada a 99%',
+      'da população e coleta de esgoto a 90% até 2033{/}. Contudo, sem investimento',
+      'constante, essas metas correm risco.'
+    ],
+    [
+      'Além disso, a falta de saneamento atinge sobretudo as periferias.',
+      'Nessas áreas, o esgoto corre a céu aberto e contamina rios e mangues,',
+      'espalhando doenças como diarreia, hepatite A e leptospirose. {r}A',
+      'Constituição Federal de 1988, no artigo 23, atribui à União, aos estados',
+      'e aos municípios o dever comum de melhorar o saneamento básico{/}. Logo, a',
+      'omissão prejudica os mais pobres.'
+    ],
+    [
+      'Portanto, universalizar o saneamento é questão de saúde e dignidade.',
+      'Para isso, {p}o Governo Federal deve ampliar o financiamento às obras nos',
+      'municípios mais pobres, e as agências reguladoras devem fiscalizar as metas',
+      'do Marco Legal, a fim de levar água e esgoto tratados a todos até 2033{/}.'
+    ]
+  ],
+  notas:[
+    'Saneamento é um tema de atualidade com dados oficiais fáceis de encontrar nos textos motivadores.',
+    '"Universalizar" pede dois obstáculos: a falta de investimento (D1) e a exclusão das periferias (D2).',
+    'O Marco Legal, com metas e prazo, mostra informatividade; o artigo 23 da Constituição divide a responsabilidade.',
+    'A proposta retoma a meta de 2033, o que dá coerência entre o D1 e a conclusão.'
+  ]
+},
+{
+  id:'m75', imp:true, curto:'Patrimônio cultural',
+  tema:'Os desafios para preservar o patrimônio cultural brasileiro',
+  tipo:'Tema improvável · cultura e identidade',
+  p:[
+    [
+      '{r}A Constituição Federal de 1988, no artigo 216, protege como',
+      'patrimônio cultural os bens materiais e imateriais ligados à memória do',
+      'povo brasileiro{/}. Preservá-lo, contudo, é difícil, {t}sobretudo pela falta de',
+      'investimento público e pela desvalorização da cultura popular{/}.'
+    ],
+    [
+      'Em primeiro lugar, a falta de investimento põe em risco o patrimônio',
+      'material. Museus, igrejas e casarões históricos sofrem com infiltrações,',
+      'instalações elétricas antigas e ausência de manutenção. {r}O incêndio do',
+      'Museu Nacional, no Rio de Janeiro, em 2018, destruiu grande parte de um',
+      'acervo de cerca de 20 milhões de itens{/}. Dessa forma, o descaso transforma',
+      'a memória do país em cinzas.'
+    ],
+    [
+      'Além disso, a cultura popular ainda é pouco valorizada. Mestres de',
+      'maracatu, cavalo-marinho e artesanato envelhecem sem apoio para ensinar',
+      'seus saberes aos jovens. {r}O frevo, reconhecido pela UNESCO em 2012 como',
+      'Patrimônio Cultural Imaterial da Humanidade, mostra o valor dessas',
+      'expressões{/}. Nesse sentido, preservar a cultura popular é proteger a',
+      'identidade de um povo.'
+    ],
+    [
+      'Portanto, preservar o patrimônio é proteger a história do país. Para',
+      'isso, {p}o Ministério da Cultura, com o Iphan, deve financiar a manutenção',
+      'de museus e prédios históricos e apoiar mestres da cultura popular em',
+      'oficinas nas escolas, a fim de manter viva a memória brasileira{/}.'
+    ]
+  ],
+  notas:[
+    'Cultura parece longe da polícia, mas o tema de 2024 (turismo) mostrou que a AOCP cobra temas ligados à identidade e ao patrimônio.',
+    'Frevo, maracatu e cavalo-marinho são repertórios de Pernambuco que mostram conhecimento local.',
+    'O D1 trata do patrimônio material, e o D2, do imaterial: uma divisão clara e fácil de lembrar.',
+    'A proposta responde aos dois: manutenção de museus (D1) e apoio aos mestres (D2).'
+  ]
+},
+{
+  id:'m76', imp:true, curto:'Hábito de leitura',
+  tema:'Os desafios para formar leitores no Brasil',
+  tipo:'Tema improvável · educação e cultura',
+  p:[
+    [
+      '{r}Monteiro Lobato afirmou que "um país se faz com homens e livros"{/}.',
+      'No Brasil, porém, {r}a pesquisa Retratos da Leitura de 2024 mostrou que, pela',
+      'primeira vez, os não leitores são maioria{/}. Esse quadro decorre, {t}sobretudo,',
+      'da falta de acesso aos livros e da concorrência das telas{/}.'
+    ],
+    [
+      'Em primeiro lugar, o livro ainda é pouco acessível para grande',
+      'parte da população. Muitos municípios não têm livraria, as bibliotecas',
+      'públicas são escassas ou funcionam em horários restritos, e o livro é',
+      'caro para as famílias pobres. {r}A Política Nacional de Leitura e Escrita',
+      '(Lei 13.696/2018) prevê a democratização do acesso ao livro{/}. Contudo, sem',
+      'bibliotecas, essa lei não chega aos bairros.'
+    ],
+    [
+      'Além disso, as telas disputam o tempo que antes era dedicado à',
+      'leitura. Redes sociais e vídeos curtos oferecem estímulos rápidos, o',
+      'que dificulta a concentração exigida por um livro. {r}O crítico Antonio',
+      'Candido defendia a literatura como um direito humano, essencial à formação',
+      'da personalidade{/}. Nesse sentido, perder o hábito de ler empobrece a',
+      'capacidade crítica do cidadão.'
+    ],
+    [
+      'Portanto, formar leitores exige acesso e estímulo. Para isso, {p}os',
+      'municípios devem ampliar as bibliotecas públicas e escolares, com horários',
+      'estendidos, e as escolas devem criar clubes e momentos diários de leitura,',
+      'a fim de formar cidadãos mais críticos{/}.'
+    ]
+  ],
+  notas:[
+    'Leitura é um tema clássico de atualidade e combina com textos motivadores baseados em pesquisas.',
+    'A introdução junta autor (Monteiro Lobato) e dado (Retratos da Leitura), o que reforça a informatividade.',
+    'A tese tem uma causa estrutural (o acesso) e uma de comportamento (as telas).',
+    'A proposta retoma as duas causas: bibliotecas (D1) e clubes de leitura (D2).'
+  ]
 }
 ];

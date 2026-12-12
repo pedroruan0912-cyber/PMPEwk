@@ -16,6 +16,7 @@ const POSTITS = [
 {id:'tom', c:'prova', t:'Tom de futuro policial', l:['Soluções dentro da *Constituição*, da *lei* e dos *direitos humanos*','Nunca: "bandido bom é bandido morto", pena de morte, ataque a político pelo nome']},
 {id:'proibido', c:'prova', t:'Fora da redação', l:['"Eu acho", "na minha opinião"','"A gente", gírias, "etc."','Perguntas e exclamações','"Desde os primórdios", "nos dias de hoje"','Use: "Observa-se que...", "É fundamental que..."']},
 {id:'tangenciar', c:'prova', t:'Tangenciar custa caro', l:['Falar do assunto geral sem o recorte não zera, mas derruba o critério 1','Repita as palavras do tema na introdução, nos tópicos frasais e na conclusão']},
+{id:'improvavel', c:'prova', t:'Tema improvável (2024: turismo)', l:['O mapa 4-6-6-4 serve para *qualquer* tema','Textos motivadores: ideias sim, *cópia não*','2 causas: Estado, educação, desigualdade, cultura, tecnologia','Coringas: CF arts. *6º, 196, 205, 225*; *ODS*; Bauman; Freire','*Não force* a segurança pública']},
 
 // ---------- Estrutura ----------
 {id:'mapa', c:'estr', t:'Mapa 4-6-6-4', l:['Linhas *1 a 4*: introdução','Linhas *5 a 10*: desenvolvimento 1','Linhas *11 a 16*: desenvolvimento 2','Linhas *17 a 20*: conclusão','A última frase termina na linha 20']},
