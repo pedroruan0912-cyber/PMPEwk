@@ -54,6 +54,8 @@ Método para a redação de Soldado PMPE (Edital 001/2026, banca Instituto AOCP)
 
 **Abrir:** baixe `ebook/redacao-pmpe-aocp.html` e abra no navegador (funciona offline).
 
+**Imprimir as redações:** `ebook/redacoes-modelo-pmpe.pdf` traz as 76 redações-modelo em A4, uma por página, com capa, sumário com links, a folha de 20 linhas, as marcações (com traços diferentes para impressora preto e branco) e as notas de cada texto.
+
 ## Conteúdo
 
 1. A prova e o edital (pontuação, nota zero, título, divisão do tempo)
@@ -84,6 +86,12 @@ Os fontes ficam em `ebook/redacao-src/` (capítulos em HTML; dados em `modelos.j
 ```
 
 Nas redações-modelo (`modelos.js`) cada parágrafo é uma lista de linhas; mantenha 4-6-6-4. Marcações: `{t}tese{/}`, `{r}repertório{/}`, `{p}proposta{/}`; conectivos são destacados automaticamente.
+
+Depois de mudar as redações, gere o PDF de novo (usa o Chromium do Playwright e confere se cada redação cabe em uma página):
+
+```bash
+NODE_PATH=$(npm root -g) node ebook/build-redacoes-pdf.js
+```
 
 ---
 
