@@ -132,21 +132,25 @@ function renderQuiz(boxId, key, items, scoreId){
 // ---------- temas ----------
 (function(){
   let cat = 'todos';
-  const label = c => c === 'todos' ? 'Todos' : c === 'aula' ? 'Temas das aulas' : TEMA_CATS[c];
-  $('#temaFilters').innerHTML = ['todos', 'aula', ...Object.keys(TEMA_CATS)].map(c => `<button type="button" data-c="${c}" aria-pressed="${c === cat}">${esc(label(c))}</button>`).join('');
+  const label = c => c === 'todos' ? 'Todos' : c === 'aula' ? 'Temas das aulas' : c === 'imp' ? 'Temas improváveis' : TEMA_CATS[c];
+  $('#temaFilters').innerHTML = ['todos', 'aula', 'imp', ...Object.keys(TEMA_CATS)].map(c => `<button type="button" data-c="${c}" aria-pressed="${c === cat}">${esc(label(c))}</button>`).join('');
+  const chip = t => t.aula ? `<span class="chip ok">aula ${esc(t.aula)}</span>`
+    : t.imp ? `<span class="chip imp">${t.prova ? `caiu em ${esc(t.prova.replace(/.*(\d{4}).*/, '$1'))}` : 'tema improvável'}</span>`
+    : `<span class="chip ${t.h === 'alta' ? 'hot' : ''}">${t.h === 'alta' ? 'chance alta' : 'chance média'}</span>`;
   function render(){
-    // temas das aulas primeiro, depois os de chance alta
-    const rank = t => (t.aula ? 2 : 0) + (t.h === 'alta' ? 1 : 0);
-    const list = TEMAS.filter(t => cat === 'todos' || (cat === 'aula' ? t.aula : t.c === cat)).sort((x, y) => rank(y) - rank(x));
+    // temas das aulas primeiro, depois chance alta, média e, por último, os improváveis (os que já caíram na frente)
+    const rank = t => (t.aula ? 4 : 0) + (t.h === 'alta' ? 2 : t.h === 'média' ? 1 : t.prova ? 0.5 : 0);
+    const list = TEMAS.filter(t => cat === 'todos' || (cat === 'aula' ? t.aula : cat === 'imp' ? t.imp : t.c === cat)).sort((x, y) => rank(y) - rank(x));
     $('#temaCount').textContent = `${list.length} temas`;
     $('#temaList').innerHTML = list.map(t =>
-      `<details class="acc"><summary>${t.aula ? `<span class="chip ok">aula ${esc(t.aula)}</span>` : `<span class="chip ${t.h === 'alta' ? 'hot' : ''}">${t.h === 'alta' ? 'chance alta' : 'chance média'}</span>`}<span>${esc(t.t)}</span></summary><div class="acc-body">
+      `<details class="acc"><summary>${chip(t)}<span>${esc(t.t)}</span></summary><div class="acc-body">
         <h4>Tese</h4><p><span class="hl">${esc(t.tese)}</span></p>
         <h4>Argumento 1 · Desenvolvimento 1</h4><p>${esc(t.a1)}</p>
         <h4>Argumento 2 · Desenvolvimento 2</h4><p>${esc(t.a2)}</p>
         <h4>Repertórios</h4><p>${esc(t.r)}</p>
         <h4>Proposta (conclusão)</h4><p>${esc(t.p)}</p>
         <div class="box trap"><span class="tag">Cuidado</span><p>${esc(t.x)}</p></div>
+        ${t.por ? `<div class="box warn"><span class="tag">${t.prova ? 'Já caiu' : 'Por que estudar este tema'}</span><p>${esc(t.por)}</p></div>` : ''}
         ${t.na ? `<div class="box tip"><span class="tag">O que a aula destacou (${esc(t.aula)})</span><p>${esc(t.na)}</p></div>` : ''}
         ${t.m ? `<p><a href="#modelos" data-mod="${t.m}">Ver a redação-modelo deste tema →</a>${v2Of(t.m) ? ` · <a href="#modelos" data-mod="${v2Of(t.m).id}">Ver a versão 2 →</a>` : ''}</p>` : ''}
       </div></details>`
@@ -185,9 +189,10 @@ let showModelo = () => {};
   let cur = Math.min(Math.max(+store.get('mod', 0) || 0, 0), MODELOS.length - 1), annot = store.get('annot', true);
   const sel = $('#modSel');
   const opt = (m, label) => `<option value="${MODELOS.indexOf(m)}">${esc(label)}</option>`;
-  sel.innerHTML = `<optgroup label="Uma redação por tema">${MODELOS.filter(m => !m.base && !m.aula).map((m, i) => opt(m, `${i + 1}. ${m.curto}`)).join('')}</optgroup>`
+  sel.innerHTML = `<optgroup label="Uma redação por tema">${MODELOS.filter(m => !m.base && !m.aula && !m.imp).map((m, i) => opt(m, `${i + 1}. ${m.curto}`)).join('')}</optgroup>`
     + `<optgroup label="Temas das aulas · PMPE 2027">${MODELOS.filter(m => m.aula).map(m => opt(m, `${m.curto} · aula ${m.aula}`)).join('')}</optgroup>`
-    + `<optgroup label="Versão 2 · temas de chance alta">${MODELOS.filter(m => m.base).map(m => opt(m, `${m.curto} · versão 2`)).join('')}</optgroup>`;
+    + `<optgroup label="Versão 2 · temas de chance alta">${MODELOS.filter(m => m.base).map(m => opt(m, `${m.curto} · versão 2`)).join('')}</optgroup>`
+    + `<optgroup label="Temas improváveis · fora da segurança">${MODELOS.filter(m => m.imp).map(m => opt(m, m.prova ? `${m.curto} · ${m.prova}` : m.curto)).join('')}</optgroup>`;
   function render(){
     const m = MODELOS[cur];
     const counts = m.p.map(p => p.length).join(' + ');
@@ -360,7 +365,7 @@ function count(){
     ['Semana 1 · Base', ['Ler os capítulos 1 a 4','Calibrar a letra (capítulo 3)','Decorar os moldes de introdução e conclusão','Montar 1 redação no montador (tema: segurança pública)','Reescrever essa redação à mão em 20 linhas']],
     ['Semana 2 · Argumentação', ['Ler os capítulos 5 e 8','Decorar 8 repertórios coringa','Montar o kit de 3 temas (tese, 2 argumentos, repertórios)','Escrever 2 redações com cronômetro de 60 min','Fazer a autoavaliação das 2']],
     ['Semana 3 · Coesão e gramática', ['Fazer os exercícios dos capítulos 6 e 7','Escrever 2 redações sem o montador','Anotar os 5 erros que você mais repete','Reescrever o pior parágrafo da semana']],
-    ['Semana 4 · Simulado', ['Copiar à mão uma redação-modelo','Escrever 3 redações em condição de prova (rascunho + definitiva)','Revisar os kits de todos os temas','Ler o checklist do dia da prova','Revisar os post-its no modo memorização']]
+    ['Semana 4 · Simulado', ['Copiar à mão uma redação-modelo','Escrever 3 redações em condição de prova (rascunho + definitiva)','Revisar os kits de todos os temas','Ler o checklist do dia da prova','Revisar os post-its no modo memorização','Escrever 1 redação sobre um tema improvável (capítulo 9)']]
   ];
   const F = ['Falei do recorte do tema, não só do assunto geral','Tese clara no fim da introdução','Exatamente 20 linhas, no mapa 4-6-6-4','Recuo em todos os parágrafos e nenhuma linha pulada','Nenhum nome, assinatura ou marca que identifique','Sem 1ª pessoa, gírias, perguntas ou exclamações','Revisei vírgulas, crases, acentos e concordância','Letra legível, caneta azul ou preta, sem espaçar letras e palavras para encher linhas','Transcrevi tudo para a folha definitiva'];
   let p = store.get('plan', {});
